@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette — Botanical Jasmine Hygiene */
+  --color-brand-950: #092621;
+  --color-brand-900: #0F3A32;
+  --color-brand-800: #0F5146;
+  --color-brand-700: #166859;
+  --color-brand-600: #1E826E;
+  --color-brand-500: #2A967F;
+  --color-brand-200: #B9DDD4;
+  --color-brand-100: #DCEEE9;
+  --color-brand-50: #EFF7F5;
+
+  /* Jasmine Blossom Warm Accent */
+  --color-jasmine-700: #876326;
+  --color-jasmine-600: #A67B33;
+  --color-jasmine-500: #C09345;
+  --color-jasmine-100: #F4EAD6;
+  --color-jasmine-50: #FBF7EE;
+
+  /* Neutrals — Alabaster & Olive Charcoal */
+  --color-surface: #FFFFFF;
+  --color-canvas: #F6F7F4;
+  --color-canvas-subtle: #EFEFE9;
+  --color-ink: #172320;
+  --color-ink-secondary: #43544F;
+  --color-ink-muted: #657570;
+  --color-line: #E0E6E2;
+  --color-line-strong: #C9D3CE;
+
+  /* Semantic Status */
+  --color-ok: #156A48;
+  --color-ok-bg: #E9F6EF;
+  --color-warn: #94620E;
+  --color-warn-bg: #FDF5E4;
+  --color-danger: #A62B2B;
+  --color-danger-bg: #FCEEEE;
+  --color-info: #1E587A;
+  --color-info-bg: #EBF4F9;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(23, 35, 32, 0.04), 0 8px 24px -16px rgba(15, 81, 70, 0.14);
+  --shadow-lift: 0 12px 32px -14px rgba(15, 81, 70, 0.22);
+  --shadow-modal: 0 24px 64px -20px rgba(9, 38, 33, 0.34);
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-feature-settings: "tnum" 0;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular numeric clarity for LYD prices, stock counts, and invoices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle alabaster grain surface for editorial warmth */
+.surface-linen {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgba(15, 81, 70, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Reusable semantic component helpers */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    background-color: var(--color-brand-800);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.7rem 1.25rem;
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-brand-900);
+    box-shadow: 0 8px 20px -10px rgba(15, 81, 70, 0.5);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--color-line-strong);
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-weight: 500;
+    padding: 0.68rem 1.2rem;
+    transition: border-color 160ms ease, background-color 160ms ease;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-brand-700);
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-900);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.75rem;
+    color: var(--color-ink-secondary);
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    transition: background-color 150ms ease, color 150ms ease;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-900);
+  }
+
+  .input-field {
+    width: 100%;
+    border-radius: 0.8rem;
+    border: 1px solid var(--color-line-strong);
+    background-color: #ffffff;
+    color: var(--color-ink);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .input-field::placeholder {
+    color: #8a9994;
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--color-brand-600);
+    box-shadow: 0 0 0 3px rgba(30, 130, 110, 0.14);
+  }
+
+  .card-surface {
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Smooth page enter transition */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Print layout for frozen invoices */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-invoice {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
